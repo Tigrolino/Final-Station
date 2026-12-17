@@ -74,6 +74,7 @@ public final class PlaceableDecor extends JavaPlugin implements Listener {
     private Map<MatcherKey, Variant> variantLookup = Map.of();
     private Set<Material> variantMaterials = Set.of();
     private Pending pending;
+    private boolean snapBypassSneak;
     private long preventedVanillaPlacements;
 
     private record MatcherKey(Material material, String model, String name) {}
@@ -85,7 +86,10 @@ public final class PlaceableDecor extends JavaPlugin implements Listener {
             String name,
             String dataKey,
             String dataValue,
-            double[] style) {}
+            String menuModel,
+            String menuName,
+            double[] style,
+            int rotationSnap) {}
 
     private static final class Pending {
         final Player player;
@@ -149,6 +153,9 @@ public final class PlaceableDecor extends JavaPlugin implements Listener {
         }
         protection = new SpawnProtection(this);
         getServer().getPluginManager().registerEvents(this, this);
+        ItemMenu menu = new ItemMenu(this, () -> variants);
+        getServer().getPluginManager().registerEvents(menu, this);
+        getCommand("customitems").setExecutor(menu);
         // Wait until all plugins have enabled and all entity UUIDs are registered.
         getServer()
                 .getScheduler()
@@ -174,6 +181,7 @@ public final class PlaceableDecor extends JavaPlugin implements Listener {
 
     private void loadVariants() throws IOException, InvalidConfigurationException {
         YamlConfiguration config = new YamlConfiguration();
+        config.options().parseComments(true);
         config.load(getDataFolder().toPath().resolve("config.yml").toFile());
         // Apply legacy orientation in memory without rewriting the user's configuration.
         if (!config.contains("config-version")
@@ -201,6 +209,11 @@ public final class PlaceableDecor extends JavaPlugin implements Listener {
             String key = c.getString("custom-data-key", "");
             String value = c.getString("custom-data-value", "");
             String name = c.getString("custom-name");
+            String menuModel = c.getString("menu-item-model");
+            if (menuModel != null && NamespacedKey.fromString(menuModel) == null)
+                throw new IllegalArgumentException("Invalid menu-item-model for " + id);
+            if (menuModel != null && !matchers.add(material.name() + ":" + menuModel + ":null"))
+                throw new IllegalArgumentException("Duplicate menu-item-model for " + id);
             if (key.isEmpty() != value.isEmpty())
                 throw new IllegalArgumentException("Set both custom-data fields for " + id);
             String matcher = material.name() + ":" + model + ":" + name;
@@ -225,14 +238,32 @@ public final class PlaceableDecor extends JavaPlugin implements Listener {
                 throw new IllegalArgumentException(
                         "Scale/height must be positive; hitbox width must be 0..1 for " + id);
             }
-            loaded.add(new Variant(id, material, model, name, key, value, style));
+            Object snap = c.get("rotation-snap", config.get("defaults.rotation-snap", 8));
+            loaded.add(
+                    new Variant(
+                            id,
+                            material,
+                            model,
+                            name,
+                            key,
+                            value,
+                            menuModel,
+                            c.getString("menu-name"),
+                            style,
+                            RotationSnap.directions(snap)));
         }
         Map<MatcherKey, Variant> lookup = new HashMap<>();
         Set<Material> materials = new HashSet<>();
         for (Variant variant : loaded) {
             lookup.put(new MatcherKey(variant.material, variant.model, variant.name), variant);
+            if (variant.menuModel != null) {
+                // Menu copies carry their own model instead of the anvil name.
+                lookup.put(new MatcherKey(variant.material, variant.menuModel, null), variant);
+            }
             materials.add(variant.material);
         }
+        ConfigMigration.upgrade(config, getDataFolder().toPath().resolve("config.yml"));
+        snapBypassSneak = config.getBoolean("snap-bypass-sneak", false);
         variants = List.copyOf(loaded);
         variantLookup = Map.copyOf(lookup);
         variantMaterials = Set.copyOf(materials);
@@ -357,7 +388,12 @@ public final class PlaceableDecor extends JavaPlugin implements Listener {
         cushion.setPersistent(true);
         Location at = cushion.getLocation();
         cushion.setRotation(
-                facingYaw(at, pending.player.getLocation()) + (float) pending.variant.style[2], 0);
+                RotationSnap.yaw(
+                        facingYaw(at, pending.player.getLocation()),
+                        pending.variant.style[2],
+                        pending.variant.rotationSnap,
+                        snapBypassSneak && pending.player.isSneaking()),
+                0);
     }
 
     static float facingYaw(Location at, Location player) {

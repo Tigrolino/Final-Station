@@ -49,3 +49,7 @@ mvn package
 ```
 
 Run from this project folder with Java 25 and Maven. The output is `target/StatisticsViewer-1.8.jar`. PlaceholderAPI and JetBrains annotations are compile-time dependencies; neither is bundled in the JAR.
+
+## Testing
+
+On a local Paper server, open the statistics menu and a leaderboard, toggle each status, reload, then reconnect to check persistence. Test with and without PlaceholderAPI; its absence must leave commands usable.

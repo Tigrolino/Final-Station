@@ -1,0 +1,38 @@
+# Administrative configuration. Keep operational details private.
+enabled: true
+# Loaded End world to scan; never generates undiscovered chunks.
+world: world_the_end
+interval:
+  # Uniform delay after a verified success, in hours (inclusive millisecond bounds).
+  min-hours: 24
+  max-hours: 168
+# Grace period when startup finds an overdue deadline.
+catch-up-delay-seconds: 120
+# Prevent frequently repeating the same ship.
+min-reset-gap-days: 14
+# Relative candidate weight when the frame/treasure is depleted (1 = uniform).
+prefer-looted: 2.0
+# Distance from the footprint within which any player blocks a reset.
+player-safety-radius: 96
+# Additional containers and occupied display entities block automatic resets.
+protect-player-containers: true
+# Off: preserve all players' loose items, including dropped elytra.
+remove-loose-elytra: false
+# Postpone while the one-minute TPS is below this threshold.
+min-tps: 17
+# Completed snapshots retained per ship; active journal backups are never pruned.
+backups-keep: 5
+# Upper bound for async loading an existing chunk.
+chunk-load-timeout-seconds: 30
+announce:
+  # Presentation migration marker; older branded defaults are backed up and updated.
+  style-version: 2
+  # Broadcast only after a verified, durably recorded success.
+  chat: true
+  discord: true
+  # Optional legacy-format decoration around the literal cipher. The mystical frame is automatic.
+  prefix: '{message}'
+# Empty uses DiscordSRV's main channel; otherwise a game-channel mapping name.
+discord-channel: ''
+# Extra administrative diagnostics (never broadcast).
+debug: false

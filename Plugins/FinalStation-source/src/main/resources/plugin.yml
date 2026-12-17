@@ -1,0 +1,15 @@
+name: FinalStation
+version: '1.0.1'
+main: net.finalstation.plugin.FinalStationPlugin
+api-version: '26.3'
+description: Sends Final Station activity to the Discord bot and keeps the whitelist in sync.
+softdepend: [voicechat, floodgate]
+commands:
+  fstation:
+    description: Final Station plugin status and reload.
+    usage: /fstation <status|reload>
+    permission: finalstation.admin
+permissions:
+  finalstation.admin:
+    description: Use /fstation.
+    default: op

@@ -1,0 +1,17 @@
+name: EndRegen
+version: '1.1.1'
+main: com.finalstation.endregen.EndRegen
+api-version: '26.3'
+author: Tigrolino
+description: Restores selected End structures with backups and verification.
+softdepend: [DiscordSRV]
+commands:
+  endregen:
+    description: Administer EndRegen
+    usage: /endregen help
+    permission: finalstation.endregen.admin
+    permission-message: '§7[§6🚂§r§7]§r §cYou do not have permission to use EndRegen.'
+permissions:
+  finalstation.endregen.admin:
+    description: Administer EndRegen
+    default: op

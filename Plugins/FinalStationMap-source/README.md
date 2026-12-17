@@ -32,3 +32,7 @@ The output is `target/Pl3xMap-26.3-555-finalstation-3.jar`. `tools/LinkCheck.jav
 ## Upstream
 
 Pl3xMap is maintained by granny, BillyGalbreath and JLyne. See [Pl3xMap](https://modrinth.com/plugin/pl3xmap) and [NOTICE.md](NOTICE.md) for attribution and the parser's license.
+
+## Testing
+
+Build against the matching extracted Paper dependencies and run `tools/LinkCheck.java` after API changes. On a local server, render an area containing current blocks and check the map title, block colors, web assets and `/map` commands.

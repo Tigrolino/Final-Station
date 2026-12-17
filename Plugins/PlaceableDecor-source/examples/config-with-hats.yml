@@ -1,7 +1,10 @@
 # Optional hat-placement config for PlaceableDecor (also compatible with PikminDecor 1.0.3+).
 # Includes the Pikmin and named resource-pack hats; use /placeabledecor reload after editing.
-config-version: 2
+config-version: 3
+snap-bypass-sneak: false
 defaults:
+  # Shared by all models; override inside a variant when desired.
+  rotation-snap: 8
   scale: 1.0
   offset-y: 0.5
   yaw-offset: 0.0
@@ -11,6 +14,31 @@ defaults:
 # Match material + item-model, with optional exact top-level custom_data string.
 # To add a variant, add its model to the resource pack and declare another entry here.
 variants:
+  yellow_food:
+    material: FLINT
+    item-model: seedling:pikmin/yellow_food
+    custom-data-key: seedling_pikmin
+    custom-data-value: yellow_food
+  white_food:
+    material: FLINT
+    item-model: seedling:pikmin/white_food
+    custom-data-key: seedling_pikmin
+    custom-data-value: white_food
+  blue_food:
+    material: FLINT
+    item-model: seedling:pikmin/blue_food
+    custom-data-key: seedling_pikmin
+    custom-data-value: blue_food
+  purple_food:
+    material: FLINT
+    item-model: seedling:pikmin/purple_food
+    custom-data-key: seedling_pikmin
+    custom-data-value: purple_food
+  red_food:
+    material: FLINT
+    item-model: seedling:pikmin/red_food
+    custom-data-key: seedling_pikmin
+    custom-data-value: red_food
   blue_bud:
     material: FLINT
     item-model: seedling:pikmin/blue_bud
@@ -111,7 +139,138 @@ variants:
     item-model: seedling:pikmin/yellow_spooky
     custom-data-key: seedling_pikmin
     custom-data-value: yellow_spooky
+  # Christmas Pikmin
+  red_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/red_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: red_xmas
+  yellow_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/yellow_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: yellow_xmas
+  blue_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/blue_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: blue_xmas
+  purple_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/purple_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: purple_xmas
+  white_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/white_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: white_xmas
+  ice_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/ice_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: ice_xmas
+  # Winter Pikmin
+  red_winter:
+    material: FLINT
+    item-model: seedling:pikmin/red_winter
+    custom-data-key: seedling_pikmin
+    custom-data-value: red_winter
+  yellow_winter:
+    material: FLINT
+    item-model: seedling:pikmin/yellow_winter
+    custom-data-key: seedling_pikmin
+    custom-data-value: yellow_winter
+  blue_winter:
+    material: FLINT
+    item-model: seedling:pikmin/blue_winter
+    custom-data-key: seedling_pikmin
+    custom-data-value: blue_winter
+  purple_winter:
+    material: FLINT
+    item-model: seedling:pikmin/purple_winter
+    custom-data-key: seedling_pikmin
+    custom-data-value: purple_winter
+  white_winter:
+    material: FLINT
+    item-model: seedling:pikmin/white_winter
+    custom-data-key: seedling_pikmin
+    custom-data-value: white_winter
+  ice_winter:
+    material: FLINT
+    item-model: seedling:pikmin/ice_winter
+    custom-data-key: seedling_pikmin
+    custom-data-value: ice_winter
+  ice_flower:
+    material: FLINT
+    item-model: seedling:pikmin/ice_flower
+    custom-data-key: seedling_pikmin
+    custom-data-value: ice_flower
+  # Christmas stocking Pikmin
+  stocking_red_pikmin_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/stocking_red_pikmin_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: stocking_red_pikmin_xmas
+  stocking_yellow_pikmin_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/stocking_yellow_pikmin_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: stocking_yellow_pikmin_xmas
+  stocking_blue_pikmin_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/stocking_blue_pikmin_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: stocking_blue_pikmin_xmas
+  stocking_purple_pikmin_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/stocking_purple_pikmin_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: stocking_purple_pikmin_xmas
+  stocking_white_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/stocking_white_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: stocking_white_xmas
+  stocking_ice_pikmin_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/stocking_ice_pikmin_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: stocking_ice_pikmin_xmas
+  stocking_pikmin_xmas:
+    material: FLINT
+    item-model: seedling:pikmin/stocking_pikmin_xmas
+    custom-data-key: seedling_pikmin
+    custom-data-value: stocking_pikmin_xmas
+  # Rare winter groups
+  ice_and_blue_winter:
+    material: FLINT
+    item-model: seedling:pikmin/ice_and_blue_winter
+    custom-data-key: seedling_pikmin
+    custom-data-value: ice_and_blue_winter
+  purple_and_white_pikmin_winter:
+    material: FLINT
+    item-model: seedling:pikmin/purple_and_white_pikmin_winter
+    custom-data-key: seedling_pikmin
+    custom-data-value: purple_and_white_pikmin_winter
+  yellow_red_blue_winter:
+    material: FLINT
+    item-model: seedling:pikmin/yellow_red_blue_winter
+    custom-data-key: seedling_pikmin
+    custom-data-value: yellow_red_blue_winter
+  all_pikmin_in_ice:
+    material: FLINT
+    item-model: seedling:pikmin/all_pikmin_in_ice
+    custom-data-key: seedling_pikmin
+    custom-data-value: all_pikmin_in_ice
+  # Plain flint renamed "Stocking" in an anvil; the resource pack draws it as a stocking.
+  stocking_standalone:
+    material: FLINT
+    item-model: minecraft:flint
+    custom-name: "Stocking"
+  # Hats
   hat_normal:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Normal"
@@ -121,6 +280,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_bow:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Bow"
@@ -130,6 +290,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_frog:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Frog"
@@ -139,6 +300,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_blossom:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Blossom"
@@ -148,6 +310,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.783301
   hat_azure:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Azure"
@@ -157,6 +320,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_spooky:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Spooky"
@@ -166,6 +330,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_swoop:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Swoop"
@@ -175,6 +340,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_vintage:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Vintage"
@@ -184,6 +350,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.783301
   hat_gust:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Gust"
@@ -193,6 +360,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 1.103554
   hat_leather:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Leather"
@@ -202,6 +370,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.789551
   hat_phoenix:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Phoenix"
@@ -211,6 +380,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_white:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "White"
@@ -220,6 +390,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 1.554873
   hat_starlight:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Starlight"
@@ -229,6 +400,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.845801
   hat_log:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Log"
@@ -238,6 +410,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_amethyst:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Amethyst"
@@ -247,6 +420,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 1
   hat_mint:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Mint"
@@ -256,6 +430,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.783301
   hat_spiral:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Spiral"
@@ -265,6 +440,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.783301
   hat_ghost:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Ghost"
@@ -274,6 +450,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 1.202665
   hat_spirit:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Spirit"
@@ -283,6 +460,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.976427
   hat_mushroom:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Mushroom"
@@ -292,6 +470,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_dusty:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Dusty"
@@ -301,6 +480,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 1.012002
   hat_cat:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Cat"
@@ -310,6 +490,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_twilight:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Twilight"
@@ -319,6 +500,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_coggs:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Coggs"
@@ -328,6 +510,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_antlers:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Antlers"
@@ -337,6 +520,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_watcher:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Watcher"
@@ -346,6 +530,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.783301
   hat_void:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Void"
@@ -355,6 +540,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_aqua:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Aqua"
@@ -364,6 +550,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.983915
   hat_demon:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Demon"
@@ -373,6 +560,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_dragonfruit:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Dragonfruit"
@@ -382,6 +570,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.976108
   hat_solar:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Solar"
@@ -391,6 +580,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 1.204502
   hat_jolly:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Jolly"
@@ -400,6 +590,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_destroyed:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Destroyed"
@@ -409,6 +600,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.758392
   hat_cards:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Cards"
@@ -418,6 +610,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.783301
   hat_cake:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Cake"
@@ -427,6 +620,7 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 1.077665
   hat_jeweled:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Jeweled"
@@ -436,11 +630,26 @@ variants:
     hitbox-width: 0.9
     hitbox-height: 0.952665
   hat_bicorn:
+    rotation-snap: 16
     material: CARVED_PUMPKIN
     item-model: minecraft:carved_pumpkin
     custom-name: "Bicorn"
+    menu-item-model: finalstation:bicorn_hat
+    menu-name: "Bluke0's Hat"
     scale: 1.0
     offset-y: 0.201936
     yaw-offset: 0.0
     hitbox-width: 0.9
     hitbox-height: 0.608186
+
+# Extra items for the creative /customitems menu, written like /give item arguments.
+# "loot <table>" adds what a loot table gives.
+menu-items:
+  # Staffs use their own model and a menu name, so the menu does not show the anvil names.
+  - 'minecraft:stick[minecraft:item_model="minecraft:foreststaff",minecraft:item_name="The3dGamerz''s Staff"]'
+  - 'minecraft:stick[minecraft:item_model="minecraft:breadstaff",minecraft:item_name="BreadleyYourHero''s Staff"]'
+  - 'minecraft:stick[minecraft:item_model="minecraft:voidstaff",minecraft:item_name="Bluke0''s Staff"]'
+  - 'minecraft:golden_apple[minecraft:custom_name="Sonion Rings"]'
+  - 'minecraft:enchanted_golden_apple[minecraft:custom_name="Enchanted Sonion Rings"]'
+  - 'minecraft:golden_carrot[minecraft:custom_name="ice-cream"]'
+  - 'loot finalstation:guide'

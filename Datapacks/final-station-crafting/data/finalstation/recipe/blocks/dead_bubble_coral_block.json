@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "finalstation_dead_coral_block",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": [
+      "minecraft:dead_bubble_coral",
+      "minecraft:dead_bubble_coral_fan"
+    ]
+  },
+  "result": {
+    "id": "minecraft:dead_bubble_coral_block",
+    "count": 1
+  }
+}

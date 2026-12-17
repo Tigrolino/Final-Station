@@ -1,8 +1,12 @@
 # PlaceableDecor: /placeabledecor reload applies changes to future placements.
 # Existing decorations retain their original item and placement settings.
 # Values below are in blocks, except yaw-offset (degrees).
-config-version: 2
+config-version: 3
+# Sneaking can optionally bypass snapping for new placements.
+snap-bypass-sneak: false
 defaults:
+  # Number of directions: 0 (free), 4, 8, 16 or 32; variants may override.
+  rotation-snap: 8
   scale: 1.0
   offset-y: 0.5
   yaw-offset: 0.0
@@ -112,3 +116,15 @@ variants:
     item-model: seedling:pikmin/yellow_spooky
     custom-data-key: seedling_pikmin
     custom-data-value: yellow_spooky
+
+# Extra items for the creative /customitems menu, written like /give item arguments.
+# "loot <table>" adds what a loot table gives.
+menu-items:
+  # Staffs use their own model and a menu name, so the menu does not show the anvil names.
+  - 'minecraft:stick[minecraft:item_model="minecraft:foreststaff",minecraft:item_name="The3dGamerz''s Staff"]'
+  - 'minecraft:stick[minecraft:item_model="minecraft:breadstaff",minecraft:item_name="BreadleyYourHero''s Staff"]'
+  - 'minecraft:stick[minecraft:item_model="minecraft:voidstaff",minecraft:item_name="Bluke0''s Staff"]'
+  - 'minecraft:golden_apple[minecraft:custom_name="Sonion Rings"]'
+  - 'minecraft:enchanted_golden_apple[minecraft:custom_name="Enchanted Sonion Rings"]'
+  - 'minecraft:golden_carrot[minecraft:custom_name="ice-cream"]'
+  - 'loot finalstation:guide'

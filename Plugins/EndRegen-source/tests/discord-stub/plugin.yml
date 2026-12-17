@@ -1,0 +1,4 @@
+name: DiscordSRV
+version: '1.30.5-test-stub'
+main: github.scarsz.discordsrv.DiscordSRV
+api-version: '26.3'

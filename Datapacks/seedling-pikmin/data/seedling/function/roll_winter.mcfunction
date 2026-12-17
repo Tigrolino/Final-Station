@@ -1,0 +1,19 @@
+scoreboard players set @s seedling_stage 0
+execute store result score @s seedling_stage run random value 1..1000
+execute if score @s seedling_stage matches 1..84 run function seedling:reward/red_winter
+execute if score @s seedling_stage matches 85..168 run function seedling:reward/yellow_winter
+execute if score @s seedling_stage matches 169..252 run function seedling:reward/blue_winter
+execute if score @s seedling_stage matches 253..336 run function seedling:reward/purple_winter
+execute if score @s seedling_stage matches 337..419 run function seedling:reward/white_winter
+execute if score @s seedling_stage matches 420..502 run function seedling:reward/ice_winter
+execute if score @s seedling_stage matches 503..585 run function seedling:reward/ice_flower
+execute if score @s seedling_stage matches 586..652 run function seedling:reward/red_xmas
+execute if score @s seedling_stage matches 653..719 run function seedling:reward/yellow_xmas
+execute if score @s seedling_stage matches 720..786 run function seedling:reward/blue_xmas
+execute if score @s seedling_stage matches 787..853 run function seedling:reward/purple_xmas
+execute if score @s seedling_stage matches 854..920 run function seedling:reward/white_xmas
+execute if score @s seedling_stage matches 921..987 run function seedling:reward/ice_xmas
+execute if score @s seedling_stage matches 988..991 run function seedling:reward/ice_and_blue_winter
+execute if score @s seedling_stage matches 992..995 run function seedling:reward/purple_and_white_pikmin_winter
+execute if score @s seedling_stage matches 996..999 run function seedling:reward/yellow_red_blue_winter
+execute if score @s seedling_stage matches 1000..1000 run function seedling:reward/all_pikmin_in_ice

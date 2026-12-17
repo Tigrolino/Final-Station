@@ -18,3 +18,9 @@
 | Stone surrounded by Bones | Skeleton Skull |
 | Skeleton Skull surrounded by Rotten Flesh | Zombie Head |
 | Conduit surrounded by 8 Nautilus Shells | 2 Conduits |
+| 4 Coral or Coral Fans of one colour in a 2x2 grid | Coral Block of that colour |
+| 4 Dead Coral or Dead Coral Fans of one colour in a 2x2 grid | Dead Coral Block of that colour |
+
+The coral recipes cover all five colours (tube, brain, bubble, fire and horn). Coral and fans of the same colour can be mixed in one grid.
+
+These recipes are defined under `data/finalstation/recipe/` and are separate from the Copper Cutting and smelted-leather packs. On a disposable server, reload the datapacks, check the log for recipe errors and craft each listed result.

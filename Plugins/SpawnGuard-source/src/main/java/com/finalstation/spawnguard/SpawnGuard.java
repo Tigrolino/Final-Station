@@ -24,7 +24,7 @@ public final class SpawnGuard extends JavaPlugin {
         saveDefaultConfig();
         loadSettings();
         getServer().getPluginManager().registerEvents(new GuardListener(this), this);
-        getServer().getPluginManager().registerEvents(new LeashProtection(), this);
+        getServer().getPluginManager().registerEvents(new LeashProtection(this), this);
     }
 
     Settings settings() {

@@ -11,6 +11,16 @@ blocked-growth:
 # the piece you clicked, and after that it climbs up. Uses up one bone meal each time.
 bonemeal-vines: true
 
+leads:
+  # Protect knots, Leash Fences helpers and leashed animals from non-player damage.
+  protect-from-mobs: true
+  # Keep occupied fence posts safe from mobs, explosions and fire.
+  protect-support-blocks: true
+  # Paper reasons: PLAYER_UNLEASH, HOLDER_GONE, LEASHED_GONE, DISTANCE, UNKNOWN.
+  allowed-unleash-reasons: [PLAYER_UNLEASH]
+  # Empty means all worlds; old configs inherit these defaults in memory.
+  worlds: []
+
 # These mobs can never break, pick up or place blocks, in any world.
 # Creeper explosions still hurt players and mobs, they just leave no crater.
 no-block-damage-mobs:

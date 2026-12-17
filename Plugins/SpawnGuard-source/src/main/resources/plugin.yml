@@ -1,5 +1,5 @@
 name: SpawnGuard
-version: '1.4'
+version: '1.5.1'
 main: com.finalstation.spawnguard.SpawnGuard
 api-version: '1.21'
 author: Tigrolino

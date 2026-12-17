@@ -1,0 +1,14 @@
+# Final Station plugin
+#
+# bot-url: the address of the Final Station panel (where you sign in).
+# key:     the connection key from the panel: Settings -> Minecraft -> Make a key.
+#          After changing anything here, run /fstation reload.
+bot-url: "https://final-station-bot.onrender.com"
+key: ""
+
+# How often activity is sent to the bot, in seconds (30 to 300).
+report-every-seconds: 60
+
+# Bedrock players (Geyser + Floodgate) get this in front of their name.
+# Floodgate's default is a dot. Leave it as is unless you changed Floodgate.
+bedrock-prefix: "."

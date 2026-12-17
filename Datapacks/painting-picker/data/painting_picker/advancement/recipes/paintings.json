@@ -81,7 +81,11 @@
       "painting_picker:painting_variant/spudskie",
       "painting_picker:painting_variant/steve",
       "painting_picker:painting_variant/swamp",
-      "painting_picker:painting_variant/zeph"
+      "painting_picker:painting_variant/zeph",
+      "painting_picker:painting_variant/breadley_burrow",
+      "painting_picker:painting_variant/breadley_frost",
+      "painting_picker:painting_variant/breadley_glow",
+      "painting_picker:painting_variant/loading_at_bay"
     ]
   }
 }

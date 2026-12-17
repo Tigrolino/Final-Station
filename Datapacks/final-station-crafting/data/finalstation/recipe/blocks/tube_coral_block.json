@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "finalstation_coral_block",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": [
+      "minecraft:tube_coral",
+      "minecraft:tube_coral_fan"
+    ]
+  },
+  "result": {
+    "id": "minecraft:tube_coral_block",
+    "count": 1
+  }
+}

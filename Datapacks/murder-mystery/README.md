@@ -27,3 +27,7 @@ Places (lobby, cushions, standing spots) are in `data/finalstation/function/murd
 Roles are in the scores `murder.role` (1 innocent, 2 murderer) and `murder.job` (1 guest, 2 employee, 3 detective),
 and in tags like `murder.murderer` and `murder.detective`. Function tags in `data/finalstation/tags/function/murder/`
 (`lobby_open`, `game_start`, `release`, `death`, `game_end`, `stop`) are hooks for adding more later.
+
+## Testing
+
+Use the single-player test commands in a disposable world before a group event. Check role delivery, the knife cooldown, player death, door modes and both victory outcomes. Run `stop` and verify that participants, weather and world rules are restored. Requires the `murder_mystery` world and permission to run functions.
